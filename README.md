@@ -2,6 +2,8 @@
 
 A lightweight, safety-first Windows 10/11 desktop optimizer written in Rust. It reclaims RAM from idle background processes and reduces sustained CPU usage from unnecessary background apps using reversible throttling (priority lowering + Windows Efficiency Mode / EcoQoS).
 
+![Pulse](screenshots/main.png)
+
 ## Windows installer
 
 Run **Pulse-Setup-x64.exe** on Windows 10 or 11 x64. Setup installs Pulse for the current user under `%LOCALAPPDATA%\Programs\Pulse Desktop Optimizer`, adds a Start menu entry and offers a desktop shortcut. If WebView2 is missing, Setup asks before downloading the runtime from Microsoft. Remove Pulse through Windows Settings > Apps. User-created settings and restore journals are preserved.
