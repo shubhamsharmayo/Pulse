@@ -1,0 +1,11 @@
+/target
+/Pulse.exe
+/WebView2Loader.dll
+/Pulse-windows-x64.zip
+*.log
+restore_journal.json
+optimizer.toml
+/Pulse-Setup-x64.exe
+*.exe
+*.zip
+*.dll

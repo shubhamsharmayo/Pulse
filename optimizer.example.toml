@@ -1,0 +1,53 @@
+# Rust Desktop Optimizer Configuration
+# Copy or generate via: optimizer-cli config-init --output optimizer.toml
+
+[general]
+# Adaptive polling interval while watching in background (seconds)
+poll_interval_secs = 3
+# Rolling window for sustained CPU% calculation (seconds)
+cpu_window_secs = 20
+# Path to crash-safe restore journal (relative to config or absolute)
+restore_journal_path = "restore_journal.json"
+# Skip automated actions when a fullscreen game/app is active
+pause_on_fullscreen = true
+
+[ram]
+# Only trim background processes whose working set exceeds this threshold (MB)
+min_process_working_set_mb = 150
+# Minimum seconds between automated RAM clean runs
+cooldown_secs = 60
+# Trigger automatic Tier 1 trim when available RAM drops below this % (0 = disabled)
+auto_trim_below_available_percent = 15
+# Minimum % of total RAM that must be free before Tier 1 auto-trim is skipped
+max_processes_per_pass = 25
+
+[cpu]
+# Sustained CPU% threshold (total system CPU%, 0-100) for a background process
+throttle_threshold_percent = 15.0
+# How long the process must stay above threshold before throttling (seconds)
+sustained_secs = 20
+# Minimum seconds between actions on the same process
+cooldown_secs = 60
+# Default non-destructive action: "alert", "below_normal", "eco_qos", "idle_and_eco_qos"
+default_action = "idle_and_eco_qos"
+# Automatically restore priority/EcoQoS when a throttled app regains foreground focus
+restore_on_focus = true
+
+[safety]
+# Process names (case-insensitive) that must never be trimmed or throttled
+user_allowlist = [
+    "code.exe",
+    "devenv.exe",
+    "discord.exe",
+    "spotify.exe",
+    "obs64.exe",
+]
+# Optional list of known background updaters/helpers eligible for more aggressive throttling
+known_background_hogs = [
+    "onedrive.exe",
+    "googleupdate.exe",
+    "microsoftedgeupdate.exe",
+    "adobeupdateservice.exe",
+]
+# Optional explicit rule: never touch processes running under Session 0
+skip_session_zero = true

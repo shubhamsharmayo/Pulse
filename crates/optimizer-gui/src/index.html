@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Pulse • Desktop Optimizer</title>
+<style>/*styles*/</style>
+</head>
+<body>
+<aside>
+  <div class="brand">
+    <svg viewBox="0 0 40 40" width="35" height="35" aria-hidden="true">
+      <rect width="40" height="40" rx="12" fill="#51e8b5"/>
+      <path d="M24 5 9.4 21.3q-1 1.3.7 1.3h8.3l-3.5 11.6 15.7-16q1.4-1.6-.9-1.6h-8.8L25.2 6Q25.6 4 24 5" fill="#09231f"/>
+    </svg>Pulse
+  </div>
+  <nav id="nav" aria-label="Main"></nav>
+  <div class="bottom">
+    <button data-page="settings"><i data-i="settings"></i>Settings</button>
+    <div class="device"><i data-i="monitor"></i><div><b id="pc">This PC</b><small id="deviceInfo">Windows</small></div></div>
+  </div>
+</aside>
+<main>
+  <header>
+    <h1 id="heading">Dashboard</h1>
+    <div class="live"><span id="light"></span><span id="status" role="status">Connecting</span></div>
+    <button id="refresh" class="square" title="Refresh now" aria-label="Refresh now"><i data-i="refresh"></i></button>
+  </header>
+  <div id="error" role="alert" hidden></div>
+  <section id="dashboard">
+    <div class="hero">
+      <svg aria-hidden="true" id="wave" viewBox="0 0 720 210" preserveAspectRatio="none"></svg>
+      <div class="heroText">
+        <h2 id="headline">Checking your system</h2>
+        <p id="summary">Reading memory and processor activity…</p>
+        <button class="primary" data-review="quick" disabled><i data-i="bolt"></i>Quick optimize</button>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="panel tablePanel">
+      <div class="panelTop"><h2>Top processes</h2><button class="link" data-page="processes">View all<i data-i="right"></i></button></div>
+      <div id="top"></div>
+    </div>
+  </section>
+  <section id="processes" hidden>
+    <div class="filters">
+      <label class="search"><i data-i="search"></i><input id="search" type="search" placeholder="Search by name or PID" aria-label="Search processes"></label>
+      <select id="filter" aria-label="Process filter">
+        <option value="all">All processes</option>
+        <option value="eligible">Eligible for optimization</option>
+        <option value="protected">Protected</option>
+        <option value="tracked">CPU changes</option>
+      </select>
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="panel tablePanel" id="full"></div>
+  </section>
+  <section id="memory" hidden></section>
+  <section id="cpu" hidden></section>
+  <section id="activity" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+<dialog id="dialog" aria-labelledby="dialogTitle"></dialog>
+<script>/*app*/</script>
+</body>
+</html>
